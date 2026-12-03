@@ -130,7 +130,7 @@ class BaseClustering(Pipeline):
         num_chunks, num_speakers, num_clusters = soft_clusters.shape
         # num_chunks, num_speakers, num_clusters
 
-        hard_clusters = -2 * np.ones((num_chunks, num_speakers), dtype=np.int8)
+        hard_clusters = -2 * np.ones((num_chunks, num_speakers), dtype=np.int16)
 
         for c, cost in enumerate(soft_clusters):
             speakers, clusters = linear_sum_assignment(cost, maximize=True)
@@ -266,7 +266,7 @@ class BaseClustering(Pipeline):
         if max_clusters < 2:
             # do NOT apply clustering when min_clusters = max_clusters = 1
             num_chunks, num_speakers, _ = embeddings.shape
-            hard_clusters = np.zeros((num_chunks, num_speakers), dtype=np.int8)
+            hard_clusters = np.zeros((num_chunks, num_speakers), dtype=np.int16)
             soft_clusters = np.ones((num_chunks, num_speakers, 1))
             centroids = np.mean(train_embeddings, axis=0, keepdims=True)
             return hard_clusters, soft_clusters, centroids
@@ -588,7 +588,7 @@ class VBxClustering(BaseClustering):
         if train_embeddings.shape[0] < 2:
             # do NOT apply clustering when the number of training embeddings is less than 2
             num_chunks, num_speakers, _ = embeddings.shape
-            hard_clusters = np.zeros((num_chunks, num_speakers), dtype=np.int8)
+            hard_clusters = np.zeros((num_chunks, num_speakers), dtype=np.int16)
             soft_clusters = np.ones((num_chunks, num_speakers, 1))
             centroids = np.mean(train_embeddings, axis=0, keepdims=True)
             return hard_clusters, soft_clusters, centroids
@@ -721,7 +721,7 @@ class OracleClustering(BaseClustering):
             :, : min(num_frames, oracle_num_frames)
         ]
 
-        hard_clusters = -2 * np.ones((num_chunks, num_speakers), dtype=np.int8)
+        hard_clusters = -2 * np.ones((num_chunks, num_speakers), dtype=np.int16)
         soft_clusters = np.zeros((num_chunks, num_speakers, num_clusters))
         for c, (segmentation, oracle) in enumerate(
             zip(segmentations, oracle_segmentations)
